@@ -1,0 +1,48 @@
+name: Notify about schedule and announcement changes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Заголовок push-уведомления"
+        required: false
+        type: string
+      message:
+        description: "Текст push-уведомления"
+        required: false
+        type: string
+      url:
+        description: "Ссылка при нажатии (необязательно)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-schedule-and-announcements
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Send notifications for changed areas
+        env:
+          ONESIGNAL_APP_ID: c34dc149-1bea-4265-a3bb-2ac5681a4bd5
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          SITE_URL: https://31-1S.github.io/
+          MANUAL_TITLE: ${{ github.event.inputs.title }}
+          MANUAL_MESSAGE: ${{ github.event.inputs.message }}
+          MANUAL_URL: ${{ github.event.inputs.url }}
+        run: python3 scripts/notify_changes.py

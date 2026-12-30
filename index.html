@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    
+
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Группа 31/1C — Сестринское дело</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 30px 40px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        li:hover {
+            background-color: #eef4fb;
+            border-left-color: #2c6bb3;
+        }
+        a {
+            color: #2c6bb3;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .desc {
+            display: block;
+            color: #666;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .category {
+            margin-top: 25px;
+        }
+        .notice {
+            max-width: 832px;
+            margin: 0 auto 20px;
+            background: #0b55a8;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .notice-inner {
+            background: #fff;
+            border: 4px solid #e30613;
+            border-radius: 8px;
+            padding: 20px 14px;
+            text-align: center;
+        }
+        .notice p {
+            margin: 0 0 14px;
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        .notice p:last-child {
+            margin-bottom: 0;
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .notice .date {
+            color: #c8000f;
+            white-space: nowrap;
+        }
+        .notice a {
+            font-size: inherit;
+            font-weight: 700;
+        }
+        .schedule-board {
+            max-width: 880px;
+            margin: 0 auto 24px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #dbe5f3;
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(17, 43, 86, 0.12);
+        }
+        .schedule-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 24px 28px;
+            color: #fff;
+            background: linear-gradient(135deg, #0b55a8 0%, #1c76d2 100%);
+            border-bottom: 4px solid #e30613;
+        }
+        .schedule-eyebrow {
+            margin: 0 0 6px;
+            color: #d8e9ff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .schedule-title {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: #fff;
+            font-size: 30px;
+            line-height: 1.15;
+        }
+        .schedule-group {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: baseline;
+            gap: 10px;
+            padding: 8px 16px 9px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 10px;
+        }
+        .schedule-group span {
+            color: #d8e9ff;
+            font-size: 14px;
+        }
+        .schedule-group strong {
+            font-size: 25px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .schedule-period {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+            padding: 11px 20px;
+            color: #2c4b6c;
+            background: #eef4fb;
+            border-bottom: 1px solid #dbe5f3;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .schedule-period .sep {
+            color: #8ba6c3;
+        }
+        .schedule-days {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+        }
+        .day-card {
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #dbe5f3;
+            border-radius: 12px;
+        }
+        .day-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: #f3f8fe;
+            border-bottom: 1px solid #dbe5f3;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            transition: background-color 0.18s ease;
+        }
+        .day-head::-webkit-details-marker {
+            display: none;
+        }
+        .day-head:hover {
+            background: #e8f2fd;
+        }
+        .day-head:focus-visible {
+            outline: 3px solid rgba(44, 107, 179, 0.35);
+            outline-offset: -3px;
+        }
+        .day-head::after {
+            content: "";
+            flex: 0 0 auto;
+            width: 8px;
+            height: 8px;
+            margin: 0 4px 4px 8px;
+            border-right: 2px solid #2c6bb3;
+            border-bottom: 2px solid #2c6bb3;
+            transform: rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+        .day-card[open] .day-head::after {
+            margin-bottom: 0;
+            margin-top: 4px;
+            transform: rotate(-135deg);
+        }
+        .day-name {
+            color: #15365c;
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .day-date {
+            margin-left: auto;
+            padding: 3px 8px;
+            color: #245b9c;
+            background: #e3eefb;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .lesson-row {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            border-bottom: 1px solid #e8eff8;
+        }
+        .lesson-row:last-child {
+            border-bottom: 0;
+        }
+        .pair-no {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c6bb3;
+            background: #f8fbff;
+            border-right: 1px solid #e1eaf5;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .lesson-body {
+            min-width: 0;
+            padding: 9px 12px;
+        }
+        .lesson-entry {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .lesson-entry + .lesson-entry {
+            margin-top: 6px;
+            padding-top: 7px;
+            border-top: 1px dashed #d7e3f2;
+        }
+        .lesson-text {
+            min-width: 0;
+            color: #26384c;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+        .room {
+            flex: 0 0 auto;
+            min-width: 54px;
+            padding: 3px 7px;
+            color: #2c6bb3;
+            background: #eef4fb;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+            white-space: nowrap;
+        }
+        li {
+            position: relative;
+        }
+        li a::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+        @media (max-width: 700px) {
+            .schedule-days {
+                gap: 10px;
+                padding: 14px;
+            }
+            .schedule-head {
+                gap: 12px;
+                padding: 20px;
+            }
+            .schedule-title {
+                font-size: 26px;
+            }
+            .schedule-group {
+                padding: 7px 13px 8px;
+            }
+            .schedule-group strong {
+                font-size: 22px;
+            }
+            .schedule-period {
+                justify-content: flex-start;
+                padding: 10px 16px;
+            }
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 8px;
+            }
+            .container {
+                padding: 4px 14px 8px;
+            }
+            .notice {
+                margin-bottom: 12px;
+                padding: 8px;
+            }
+        }
+        .install-app {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 1000;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 999px;
+            background: #0b55a8;
+            color: #fff;
+            font: 600 15px/1.2 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-shadow: 0 6px 20px rgba(11, 85, 168, 0.35);
+            cursor: pointer;
+        }
+        .install-app:hover {
+            background: #083f80;
+        }
+        .install-app:focus-visible {
+            outline: 3px solid rgba(11, 85, 168, 0.4);
+            outline-offset: 3px;
+        }
+        @media (max-width: 600px) {
+            .install-app {
+                right: 12px;
+                bottom: 12px;
+                padding: 11px 16px;
+                font-size: 14px;
+            }
+        }
+        .notify-card {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            max-width: 832px;
+            margin: 0 auto 20px;
+            padding: 12px 16px;
+            background: #eef4fb;
+            border: 1px solid #cfdff0;
+            border-radius: 14px;
+        }
+        .notify-label {
+            flex: 1 1 260px;
+            min-width: 0;
+        }
+        .notify-title {
+            display: block;
+            color: #15365c;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .notify-status {
+            display: block;
+            color: #5b6f84;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .notify-toggle {
+            flex: 0 0 auto;
+            padding: 10px 16px;
+            margin: 0;
+            border: 0;
+            border-radius: 10px;
+            background: #0b55a8;
+            color: #fff;
+            font: 600 14px/1.2 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+        }
+        .notify-toggle:hover {
+            background: #083f80;
+        }
+        .notify-toggle.is-on {
+            background: #1b7f5b;
+        }
+        .notify-toggle.is-on:hover {
+            background: #146647;
+        }
+        .notify-toggle:focus-visible {
+            outline: 3px solid rgba(11, 85, 168, 0.4);
+            outline-offset: 3px;
+        }
+        @media (max-width: 600px) {
+            .notify-card {
+                padding: 12px 14px;
+            }
+            .notify-toggle {
+                width: 100%;
+            }
+        }
+        .install-help {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(8, 25, 48, 0.58);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+        .install-help[hidden] {
+            display: none;
+        }
+        .install-help-card {
+            width: min(100%, 460px);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            padding: 24px;
+            border-radius: 18px;
+            background: #fff;
+            color: #26384c;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .install-help-icon {
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 12px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(11, 85, 168, 0.25);
+        }
+        .install-help-card h2 {
+            margin: 0 0 8px;
+            padding: 0;
+            border: 0;
+            color: #15365c;
+            font-size: 22px;
+            line-height: 1.25;
+        }
+        .install-help-card p {
+            margin: 0 0 14px;
+            color: #34475b;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .install-steps {
+            margin: 0 0 18px;
+        }
+        .install-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 0 0 10px;
+            color: #26384c;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+        .install-step-no {
+            display: flex;
+            flex: 0 0 24px;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            margin-top: 1px;
+            border-radius: 50%;
+            background: #e3eefb;
+            color: #0b55a8;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .install-help-close {
+            width: 100%;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 10px;
+            background: #0b55a8;
+            color: #fff;
+            font: 600 15px/1.2 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+        }
+        .install-help-close:hover {
+            background: #083f80;
+        }
+        .install-help-close:focus-visible {
+            outline: 3px solid rgba(11, 85, 168, 0.4);
+            outline-offset: 3px;
+        }
+        @media (max-width: 600px) {
+            .install-help {
+                padding: 14px;
+            }
+            .install-help-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+            .install-help-card h2 {
+                font-size: 20px;
+            }
+        }
+        @media (display-mode: standalone) {
+            .install-app {
+                display: none !important;
+            }
+        }
+    </style>
+    <meta name="theme-color" content="#0b55a8">
+    <meta name="application-name" content="Группа 31/1C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Группа 31/1C">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+    <div class="notice" id="notice">
+        <div class="notice-inner">
+            <p>🎄 Дорогие однокурсники!<br>Поздравляю вас с Новым годом!</p>
+            <p>Желаю крепкого здоровья, счастья, удачи, лёгкой учёбы и успешной практики. Пусть новый год принесёт много радости и хороших новостей! 🎁</p>
+        </div>
+    </div>
+
+    <div class="notify-card" id="notify-card">
+        <div class="notify-label">
+            <span class="notify-title">🔔 Уведомления</span>
+            <span class="notify-status" id="notify-status" role="status" aria-live="polite">Уведомления об изменениях расписания и объявлений</span>
+        </div>
+        <button type="button" class="notify-toggle" id="notify-toggle" hidden>Включить уведомления</button>
+    </div>
+
+    <section class="schedule-board" id="schedule" aria-labelledby="schedule-title">
+        <div class="schedule-head">
+            <div>
+                <p class="schedule-eyebrow">Сестринское дело</p>
+                <h1 class="schedule-title" id="schedule-title">Расписание занятий</h1>
+            </div>
+            <div class="schedule-group"><span>Группа</span><strong>31/1C</strong></div>
+        </div>
+        <p class="schedule-period"><span>11.01.2027</span><span class="sep">—</span><span>16.01.2027</span></p>
+
+        <div class="schedule-days">
+            <details class="day-card">
+                <summary class="day-head"><span class="day-name">Вторник</span><time class="day-date" datetime="2027-01-12">12.01.2027</time></summary>
+                <div class="lesson-row">
+                    <div class="pair-no">5</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">205</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-row">
+                    <div class="pair-no">6</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">205</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="day-card">
+                <summary class="day-head"><span class="day-name">Четверг</span><time class="day-date" datetime="2027-01-14">14.01.2027</time></summary>
+                <div class="lesson-row">
+                    <div class="pair-no">5</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">107</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-row">
+                    <div class="pair-no">6</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">107</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="day-card">
+                <summary class="day-head"><span class="day-name">Суббота</span><time class="day-date" datetime="2027-01-16">16.01.2027</time></summary>
+                <div class="lesson-row">
+                    <div class="pair-no">1</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">305</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-row">
+                    <div class="pair-no">2</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">к-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">305</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-row">
+                    <div class="pair-no">3</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">п1-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">104</span>
+                        </div>
+                        <div class="lesson-entry">
+                            <span class="lesson-text">п2-МДК 05.01 Осуществле-Михайлова</span>
+                            <span class="room">105</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-row">
+                    <div class="pair-no">4</div>
+                    <div class="lesson-body">
+                        <div class="lesson-entry">
+                            <span class="lesson-text">п1-МДК 05.01 Осуществле-Шведов</span>
+                            <span class="room">104</span>
+                        </div>
+                        <div class="lesson-entry">
+                            <span class="lesson-text">п2-МДК 05.01 Осуществле-Михайлова</span>
+                            <span class="room">105</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="category">
+            <h2>💻 Индиго</h2>
+            <ul>
+                <li>
+                    <a href="http://87.76.9.177/" id="link-college-tests" target="_blank">Тесты колледж</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>🎓 Аккредитация</h2>
+            <ul>
+                <li>
+                    <a href="https://reh2-mpe.mededtech.ru/login?redirect=/attempt-grid" id="link-new-testing-site" target="_blank">Новый сайт для тестирования</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>🧠 Алгоритмы</h2>
+            <ul>
+                <li>
+                    <a href="medalgoritmy.html" target="_blank">Медицинские алгоритмы — объединённая база</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>📝 Ответы — сестры</h2>
+            <ul>
+                <li>
+                    <a href="otvety-indigo-sestry.html" target="_blank">Ответы Индиго (сестры)</a>
+                </li>
+                <li>
+                    <a href="otvety-akred-sestry.html" target="_blank">Ответы Акред (сестры)</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>🎯 Тренировка тестов</h2>
+            <ul>
+                <li>
+                    <a href="test-trainer.html" target="_blank">Универсальный тренажёр для обработки тестов</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>🩺 Ситуационные задачи</h2>
+            <ul>
+                <li>
+                    <a href="situatsionnye-zadachi.html" target="_blank">Терапия / Экстренная помощь / Реабилитация</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <button type="button" class="install-app" id="install-app" hidden>📲 Установить приложение</button>
+
+    <div class="install-help" id="install-help" hidden>
+        <div class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="install-help-title" aria-describedby="install-help-intro">
+            <img class="install-help-icon" src="icon-192.png" width="64" height="64" alt="">
+            <h2 id="install-help-title">Установить приложение</h2>
+            <p id="install-help-intro"></p>
+            <div class="install-steps" id="install-help-steps"></div>
+            <button type="button" class="install-help-close" id="install-help-close">Понятно</button>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                });
+            }
+
+            const installButton = document.getElementById('install-app');
+            const installHelp = document.getElementById('install-help');
+            const installHelpIntro = document.getElementById('install-help-intro');
+            const installHelpSteps = document.getElementById('install-help-steps');
+            const installHelpClose = document.getElementById('install-help-close');
+
+            let deferredInstallPrompt = null;
+            let lastFocused = null;
+
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /Android/i.test(ua);
+            const isFirefox = /Firefox|FxiOS/i.test(ua);
+            const isOtherIOSBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA/i.test(ua);
+            const isSafari = /Safari/i.test(ua) && !/Chrome|CriOS|Chromium|Edg|OPR|Opera|YaBrowser|Android|Firefox|FxiOS/i.test(ua);
+            const isMac = /Macintosh/i.test(ua) && !isIOS;
+
+            function isStandalone() {
+                return window.matchMedia('(display-mode: standalone)').matches ||
+                    window.matchMedia('(display-mode: minimal-ui)').matches ||
+                    window.navigator.standalone === true;
+            }
+
+            function installGuide() {
+                if (isIOS) {
+                    return {
+                        intro: isOtherIOSBrowser
+                            ? 'На iPhone и iPad установка выполняется через Safari. Откройте эту страницу в Safari и нажмите:'
+                            : 'В Safari нажмите:',
+                        steps: [
+                            'Кнопку «Поделиться» (квадрат со стрелкой вверх).',
+                            '«На экран „Домой“».',
+                            '«Добавить» — на экране появится значок «Группа 31/1C».'
+                        ]
+                    };
+                }
+                if (isFirefox && isAndroid) {
+                    return {
+                        intro: 'В Firefox откройте меню ⋮ и выберите «Добавить на главный экран».',
+                        steps: [
+                            'Ярлык появится на экране. В некоторых версиях Firefox он открывается как вкладка браузера.',
+                            'Для полноценного режима отдельного приложения используйте Chrome, Edge или Samsung Internet.'
+                        ]
+                    };
+                }
+                if (isFirefox) {
+                    return {
+                        intro: 'Firefox для компьютера не поддерживает установку сайтов как приложений.',
+                        steps: [
+                            'Чтобы пользоваться сайтом в отдельном окне, откройте его в Chrome, Edge, Opera или Safari.',
+                            'В мобильном Firefox можно добавить сайт на главный экран как ярлык.'
+                        ]
+                    };
+                }
+                if (isSafari && isMac) {
+                    return {
+                        intro: 'В Safari для macOS (Sonoma или новее) выберите:',
+                        steps: [
+                            'Меню «Файл» → «Добавить в Dock».',
+                            'Нажмите «Добавить» — приложение появится в Dock.'
+                        ]
+                    };
+                }
+                if (isAndroid) {
+                    return {
+                        intro: 'Откройте меню браузера (⋮ или ☰) и выберите:',
+                        steps: [
+                            '«Установить приложение» или «Добавить на главный экран».',
+                            'Подтвердите установку.'
+                        ]
+                    };
+                }
+                return {
+                    intro: 'Нажмите значок установки в адресной строке или откройте меню браузера и выберите:',
+                    steps: [
+                        '«Установить приложение» или «Установить этот сайт как приложение».',
+                        'Подтвердите установку.'
+                    ]
+                };
+            }
+
+            function openInstallHelp() {
+                const guide = installGuide();
+                installHelpIntro.textContent = guide.intro;
+                installHelpSteps.textContent = '';
+                guide.steps.forEach((text, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'install-step';
+                    const number = document.createElement('span');
+                    number.className = 'install-step-no';
+                    number.textContent = String(index + 1);
+                    const label = document.createElement('span');
+                    label.textContent = text;
+                    row.appendChild(number);
+                    row.appendChild(label);
+                    installHelpSteps.appendChild(row);
+                });
+                lastFocused = document.activeElement;
+                installHelp.hidden = false;
+                document.body.style.overflow = 'hidden';
+                installHelpClose.focus();
+            }
+
+            function closeInstallHelp() {
+                installHelp.hidden = true;
+                document.body.style.overflow = '';
+                if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+            }
+
+            if (installHelpClose) {
+                installHelpClose.addEventListener('click', closeInstallHelp);
+            }
+            if (installHelp) {
+                installHelp.addEventListener('click', event => {
+                    if (event.target === installHelp) closeInstallHelp();
+                });
+            }
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && installHelp && !installHelp.hidden) closeInstallHelp();
+            });
+
+            if (installButton && !isStandalone()) {
+                if (isIOS) {
+                    installButton.textContent = /iPad/i.test(ua) ? '📲 Установить на iPad' : '📲 Установить на iPhone';
+                }
+                installButton.hidden = false;
+            }
+
+            window.addEventListener('beforeinstallprompt', event => {
+                event.preventDefault();
+                deferredInstallPrompt = event;
+                if (installButton) installButton.hidden = false;
+            });
+
+            if (installButton) {
+                installButton.addEventListener('click', async () => {
+                    if (!deferredInstallPrompt) {
+                        openInstallHelp();
+                        return;
+                    }
+                    const promptEvent = deferredInstallPrompt;
+                    deferredInstallPrompt = null;
+                    promptEvent.prompt();
+                    let accepted = false;
+                    try {
+                        accepted = (await promptEvent.userChoice).outcome === 'accepted';
+                    } catch (error) {}
+                    if (accepted) installButton.hidden = true;
+                });
+            }
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                if (installButton) installButton.hidden = true;
+            });
+
+            const notifyButton = document.getElementById('notify-toggle');
+            const notifyStatus = document.getElementById('notify-status');
+            let oneSignalReady = false;
+
+            function setNotifyButton(text, active) {
+                if (!notifyButton) return;
+                notifyButton.textContent = text;
+                notifyButton.hidden = false;
+                notifyButton.classList.toggle('is-on', !!active);
+            }
+
+            function syncOneSignalUI() {
+                const OneSignal = window.OneSignal;
+                if (!OneSignal || !notifyButton || !notifyStatus) return;
+                if (isIOS && !isStandalone()) {
+                    notifyStatus.textContent = 'На iPhone уведомления работают в установленном приложении.';
+                    setNotifyButton('Как установить', false);
+                    return;
+                }
+                if (!OneSignal.Notifications.isPushSupported()) {
+                    notifyStatus.textContent = 'Этот браузер не поддерживает push-уведомления.';
+                    notifyButton.hidden = true;
+                    return;
+                }
+                const permission = OneSignal.Notifications.permission;
+                const denied = window.Notification && window.Notification.permission === 'denied';
+                if (!permission && denied) {
+                    notifyStatus.textContent = 'Уведомления запрещены в настройках браузера.';
+                    notifyButton.hidden = true;
+                } else if (permission && OneSignal.User.PushSubscription.optedIn) {
+                    notifyStatus.textContent = 'Уведомления включены: изменения расписания и объявлений.';
+                    setNotifyButton('Отключить уведомления', true);
+                } else {
+                    notifyStatus.textContent = 'Уведомления об изменениях расписания и объявлений.';
+                    setNotifyButton('Включить уведомления', false);
+                }
+            }
+
+            window.OneSignalDeferred = window.OneSignalDeferred || [];
+            window.OneSignalDeferred.push(async function(OneSignal) {
+                try {
+                    await OneSignal.init({
+                        appId: 'c34dc149-1bea-4265-a3bb-2ac5681a4bd5',
+                        safari_web_id: 'web.onesignal.auto.32358c52-eb5f-4c9c-a5b8-d10e6e7ce454',
+                        serviceWorkerPath: 'push/onesignal/OneSignalSDKWorker.js',
+                        serviceWorkerParam: { scope: '/push/onesignal/' },
+                        notifyButton: { enable: false },
+                        welcomeNotification: { disable: true },
+                        autoResubscribe: true,
+                        allowLocalhostAsSecureOrigin: true,
+                        promptOptions: {
+                            slidedown: {
+                                prompts: [{ type: 'push', autoPrompt: false }]
+                            }
+                        }
+                    });
+                    oneSignalReady = true;
+                    window.OneSignal = OneSignal;
+                    OneSignal.User.PushSubscription.addEventListener('change', syncOneSignalUI);
+                    OneSignal.Notifications.addEventListener('permissionChange', syncOneSignalUI);
+                    syncOneSignalUI();
+                } catch (error) {
+                    console.error('OneSignal init failed:', error);
+                    notifyStatus.textContent = 'Не удалось загрузить сервис уведомлений.';
+                }
+            });
+
+            if (notifyButton) {
+                notifyButton.addEventListener('click', async () => {
+                    if (isIOS && !isStandalone()) {
+                        openInstallHelp();
+                        return;
+                    }
+                    const OneSignal = window.OneSignal;
+                    if (!OneSignal) {
+                        notifyStatus.textContent = 'Сервис уведомлений ещё загружается. Попробуйте через несколько секунд.';
+                        return;
+                    }
+                    try {
+                        if (notifyButton.classList.contains('is-on')) {
+                            const result = OneSignal.User.PushSubscription.optOut();
+                            if (result && typeof result.then === 'function') await result;
+                            notifyStatus.textContent = 'Уведомления отключены.';
+                            setNotifyButton('Включить уведомления', false);
+                            return;
+                        }
+                        if (!OneSignal.Notifications.isPushSupported()) {
+                            syncOneSignalUI();
+                            return;
+                        }
+                        if (!OneSignal.Notifications.permission) {
+                            const granted = await OneSignal.Notifications.requestPermission();
+                            if (!granted) {
+                                syncOneSignalUI();
+                                return;
+                            }
+                        }
+                        if (!OneSignal.User.PushSubscription.optedIn) {
+                            const result = OneSignal.User.PushSubscription.optIn();
+                            if (result && typeof result.then === 'function') await result;
+                        }
+                        syncOneSignalUI();
+                    } catch (error) {
+                        notifyStatus.textContent = 'Не удалось включить уведомления. Попробуйте ещё раз.';
+                        setNotifyButton('Повторить', false);
+                    }
+                });
+                setTimeout(() => {
+                    if (!oneSignalReady && notifyButton.hidden) {
+                        notifyStatus.textContent = 'Не удалось загрузить сервис уведомлений. Проверьте интернет и обновите страницу.';
+                    }
+                }, 15000);
+            }
+
+            const collegeTestsLink = document.getElementById('link-college-tests');
+            if (collegeTestsLink) {
+                collegeTestsLink.addEventListener('click', () => {
+                    if (typeof window.ym === 'function') {
+                        window.ym(116473624, 'reachGoal', 'college_tests_click');
+                    }
+                });
+            }
+
+            const newTestingSiteLink = document.getElementById('link-new-testing-site');
+            if (newTestingSiteLink) {
+                newTestingSiteLink.addEventListener('click', () => {
+                    if (typeof window.ym === 'function') {
+                        window.ym(116473624, 'reachGoal', 'new_testing_site_click');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
