@@ -960,6 +960,12 @@
             window.OneSignalDeferred = window.OneSignalDeferred || [];
             window.OneSignalDeferred.push(async function(OneSignal) {
                 try {
+                    // Give the main PWA worker time to finish installing first.
+                    // On a fresh visit a concurrent nested worker registration can
+                    // be rejected; OneSignal then never retries until reload.
+                    if ('serviceWorker' in navigator) {
+                        await navigator.serviceWorker.ready;
+                    }
                     await OneSignal.init({
                         appId: 'c34dc149-1bea-4265-a3bb-2ac5681a4bd5',
                         safari_web_id: 'web.onesignal.auto.32358c52-eb5f-4c9c-a5b8-d10e6e7ce454',
