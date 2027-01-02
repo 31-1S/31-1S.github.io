@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'gruppa-31-1c-';
-const CACHE_NAME = CACHE_PREFIX + 'v8';
+const CACHE_NAME = CACHE_PREFIX + 'v9';
 const APP_SHELL = [
     './',
     './index.html',
@@ -10,7 +10,9 @@ const APP_SHELL = [
     './admin.html',
     './admin.webmanifest',
     './admin-icon-192.png',
-    './admin-icon-512.png'
+    './admin-icon-512.png',
+    './test-trainer.html',
+    './tests/index.json'
 ];
 
 self.addEventListener('install', event => {

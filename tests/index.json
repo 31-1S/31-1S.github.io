@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "tests": [
+    {
+      "id": "test-emergency",
+      "title": "Экстренная помощь — ЭКЗ ПП/ДЗ (464 вопроса)",
+      "count": 464,
+      "file": "tests/test-emergency.json"
+    },
+    {
+      "id": "test-sestry-accreditation",
+      "title": "Сестринское дело – Аккредитация (3469 - вопросов)",
+      "count": 3469,
+      "file": "tests/test-sestry-accreditation.json"
+    },
+    {
+      "id": "test-massage-accreditation",
+      "title": "Медицинский массаж СПА - Аккредитация (506 - вопросов)",
+      "count": 506,
+      "file": "tests/test-massage-accreditation.json"
+    }
+  ]
+}
