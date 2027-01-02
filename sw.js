@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'gruppa-31-1c-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const APP_SHELL = [
     './',
     './index.html',
